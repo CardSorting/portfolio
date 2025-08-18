@@ -1,0 +1,306 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* Profile Section */
+.profile-section {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.avatar {
+    margin-bottom: 1.5rem;
+}
+
+.avatar-placeholder {
+    width: 96px;
+    height: 96px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.avatar-placeholder:hover {
+    transform: scale(1.05);
+}
+
+.username {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bio {
+    font-size: 1rem;
+    color: #a0a0a0;
+    font-weight: 400;
+}
+
+/* Links Section */
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.link-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.link-item:hover::before {
+    left: 100%;
+}
+
+.link-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.link-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.link-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.link-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.link-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+/* Platform-specific styling */
+.twitter {
+    background: rgba(29, 161, 242, 0.1);
+    border-color: rgba(29, 161, 242, 0.2);
+}
+
+.twitter:hover {
+    border-color: #1da1f2;
+    box-shadow: 0 12px 40px rgba(29, 161, 242, 0.2);
+}
+
+.twitter .link-icon {
+    background: rgba(29, 161, 242, 0.2);
+    color: #1da1f2;
+}
+
+.github {
+    background: rgba(240, 246, 252, 0.05);
+    border-color: rgba(240, 246, 252, 0.1);
+}
+
+.github:hover {
+    border-color: #f0f6fc;
+    box-shadow: 0 12px 40px rgba(240, 246, 252, 0.1);
+}
+
+.github .link-icon {
+    background: rgba(240, 246, 252, 0.1);
+    color: #f0f6fc;
+}
+
+.huggingface {
+    background: rgba(255, 207, 51, 0.1);
+    border-color: rgba(255, 207, 51, 0.2);
+}
+
+.huggingface:hover {
+    border-color: #ffcf33;
+    box-shadow: 0 12px 40px rgba(255, 207, 51, 0.2);
+}
+
+.huggingface .link-icon {
+    background: rgba(255, 207, 51, 0.2);
+    color: #ffcf33;
+}
+
+.discord {
+    background: rgba(88, 101, 242, 0.1);
+    border-color: rgba(88, 101, 242, 0.2);
+}
+
+.discord:hover {
+    border-color: #5865f2;
+    box-shadow: 0 12px 40px rgba(88, 101, 242, 0.2);
+}
+
+.discord .link-icon {
+    background: rgba(88, 101, 242, 0.2);
+    color: #5865f2;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer p {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+    }
+    
+    .avatar-placeholder {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    .username {
+        font-size: 1.75rem;
+    }
+    
+    .link-item {
+        padding: 1rem 1.25rem;
+    }
+    
+    .link-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 1rem 0.75rem;
+    }
+    
+    .link-item {
+        padding: 0.875rem 1rem;
+    }
+    
+    .link-title {
+        font-size: 1rem;
+    }
+    
+    .link-subtitle {
+        font-size: 0.85rem;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus states for accessibility */
+.link-item:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Loading animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-section,
+.link-item {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.link-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.link-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.link-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.link-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
